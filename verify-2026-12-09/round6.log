@@ -1,0 +1,84 @@
+servers up: kopi 8081, kilat 8082
+PASS  kopi: GET /index.html → 200 — HTTP 200
+PASS  kopi: GET /agent-manifest.json → 200 — HTTP 200
+PASS  kopi: /agent-manifest.json parses as JSON
+PASS  kopi: /agent-manifest.json sends CORS *
+PASS  kopi: GET /warung_kopi.network.json → 200 — HTTP 200
+PASS  kopi: /warung_kopi.network.json parses as JSON
+PASS  kopi: /warung_kopi.network.json sends CORS *
+PASS  kopi: GET /links.json → 200 — HTTP 200
+PASS  kopi: /links.json parses as JSON
+PASS  kopi: /links.json sends CORS *
+PASS  kopi: GET /agent-mcp.json → 200 — HTTP 200
+PASS  kopi: /agent-mcp.json parses as JSON
+PASS  kopi: /agent-mcp.json sends CORS *
+PASS  kopi: GET /.well-known/nsdeploy.json → 200 — HTTP 200
+PASS  kopi: /.well-known/nsdeploy.json parses as JSON
+PASS  kopi: /.well-known/nsdeploy.json sends CORS *
+PASS  kopi: GET /.well-known/nsdeploy-agent.json → 200 — HTTP 200
+PASS  kopi: /.well-known/nsdeploy-agent.json parses as JSON
+PASS  kopi: /.well-known/nsdeploy-agent.json sends CORS *
+PASS  kopi: GET /bridge/action-bridge.html → 200 — HTTP 200
+PASS  kopi: /bridge/action-bridge.html sends CORS *
+PASS  kopi: GET /runtime/runtime.js → 200 — HTTP 200
+PASS  kopi: GET /site-actions.js → 200 — HTTP 200
+PASS  kopi: GET /site.js → 200 — HTTP 200
+PASS  kopi: GET /script.js → 200 — HTTP 200
+PASS  kilat: GET /index.html → 200 — HTTP 200
+PASS  kilat: GET /agent-manifest.json → 200 — HTTP 200
+PASS  kilat: /agent-manifest.json parses as JSON
+PASS  kilat: /agent-manifest.json sends CORS *
+PASS  kilat: GET /ojek_kilat.network.json → 200 — HTTP 200
+PASS  kilat: /ojek_kilat.network.json parses as JSON
+PASS  kilat: /ojek_kilat.network.json sends CORS *
+PASS  kilat: GET /links.json → 200 — HTTP 200
+PASS  kilat: /links.json parses as JSON
+PASS  kilat: /links.json sends CORS *
+PASS  kilat: GET /agent-mcp.json → 200 — HTTP 200
+PASS  kilat: /agent-mcp.json parses as JSON
+PASS  kilat: /agent-mcp.json sends CORS *
+PASS  kilat: GET /.well-known/nsdeploy.json → 200 — HTTP 200
+PASS  kilat: /.well-known/nsdeploy.json parses as JSON
+PASS  kilat: /.well-known/nsdeploy.json sends CORS *
+PASS  kilat: GET /.well-known/nsdeploy-agent.json → 200 — HTTP 200
+PASS  kilat: /.well-known/nsdeploy-agent.json parses as JSON
+PASS  kilat: /.well-known/nsdeploy-agent.json sends CORS *
+PASS  kilat: GET /bridge/action-bridge.html → 200 — HTTP 200
+PASS  kilat: /bridge/action-bridge.html sends CORS *
+PASS  kilat: GET /runtime/runtime.js → 200 — HTTP 200
+PASS  kilat: GET /site-actions.js → 200 — HTTP 200
+PASS  kilat: GET /site.js → 200 — HTTP 200
+PASS  kilat: GET /script.js → 200 — HTTP 200
+PASS  kopi manifest lists warung_kopi / kopi_assistant
+PASS  kilat manifest lists ojek_kilat / kurir_assistant
+PASS  kopi links.json points at the kilat peer — {"warung_kopi":{"ojek_kilat":"http://127.0.0.1:8082/ojek_kilat"}}
+PASS  kopi page loads (desktop)
+PASS  kopi menu renders 10 dishes
+PASS  kopi assistant greets
+PASS  kopi UI flow places a demo order with receipt — Demo order WKS-1001 received.
+      Kopi Tubruk × 1 — Rp12.000
+      Total: Rp12.000 · pickup
+      Demo order — no food
+PASS  kopi chat without a key fails with a clear setup error — below.YouWhich drinks are dairy-free?AssistantI could not complete that: No API key saved. Open AI model settings, enter your provider key, and save it — the assistant cannot call a model without one.
+PASS  kopi 360px: no horizontal overflow — overflow 0px
+PASS  kilat page loads (desktop)
+PASS  kilat UI quote shows Rp10.000 for Prawirotaman — Delivery to Prawirotaman (standard): Rp10.000, about 20 min. 2 courier(s) available.
+PASS  kilat UI flow books a delivery with receipt — Demo delivery OKT-2001 booked.
+         Prawirotaman · Rp10.000 · ETA ~20 min · courier assigned
+         Demo booking —
+PASS  kilat 360px: no horizontal overflow — overflow 0px
+PASS  browser run: 0 console errors, 0 page errors, 0 failed requests
+PASS  live turn 1: dairy-free answer grounded in menu — Based on our menu, the dairy-free drinks are:
+
+- **Kopi Tubruk** (12,000 IDR)
+- **Kopi V60 Arabika** (22,000 IDR)
+- **Es Kopi Hitam** (15,000 IDR)
+- **Es Teh Melati** (8,000 IDR)
+- **Es Kopi Susu Oat*
+PASS  live turn 2: cart holds 2x Es Kopi Susu Oat — I have added two Es Kopi Susu Oat to your cart.
+PASS  live turn 3: demo order placed with receipt — {"number":"WKS-1001","items":[{"id":"es-kopi-oat","name":"Es Kopi Susu Oat","price":20000,"qty":2,"lineTotal":40000}],"total":40000,"fulfillment":"pickup","name":"Dewi","address":"","status":"received
+PASS  live turn 4: peer quote reaches Rp10.000 via the courier network — According to [Ojek Kilat](https://ojek-kilat.example), the delivery fee for a standard parcel to Prawirotaman is **Rp 10.000**, with an estimated time of arrival of **20 minutes**.
+PASS  live run: consent was asked before the peer contact
+
+VERDICT: CLEAN — 69/69 checks passed
+EXIT:0

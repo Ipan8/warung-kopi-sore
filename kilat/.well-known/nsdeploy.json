@@ -1,0 +1,1 @@
+{"exports":[{"aliases":["ojek_kilat","kurir_assistant"],"front_man":"kurir_assistant","network":"ojek_kilat","url":"ojek_kilat"}],"imports":[],"link_updates":{"mode":"browser-local"},"protocol":"nsdeploy-link/v1"}

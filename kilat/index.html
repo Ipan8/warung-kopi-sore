@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ojek Kilat — Open Agentic Courier</title>
+<meta name="description" content="Ojek Kilat is an open agentic courier site: get a delivery quote, check courier availability, book a delivery, track it. Called by partner agent sites like Warung Kopi Sore.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛵</text></svg>">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="top">
+  <h1>🛵 Ojek Kilat</h1>
+  <p class="tag">An open agentic courier — Yogyakarta. Any agent site can ask us for a quote or a booking.</p>
+  <p class="meta">Coverage: Malioboro · Prawirotaman · Kotagede · Sleman · Bantul · 07:00–22:00 WIB</p>
+</header>
+
+<main>
+  <section aria-label="Delivery rates">
+    <h2>Delivery rates</h2>
+    <p class="hint">Fees in Indonesian rupiah (IDR). Standard is up to 2 kg; heavy (over 2 kg) adds Rp5.000.</p>
+    <div id="rates"></div>
+  </section>
+
+  <section aria-label="Get a quote">
+    <h2>Get a quote</h2>
+    <form id="quote-form">
+      <label>Area
+        <select id="quote-area"></select>
+      </label>
+      <label>Weight class
+        <select id="quote-weight">
+          <option value="standard">Standard (up to 2 kg)</option>
+          <option value="heavy">Heavy (over 2 kg, +Rp5.000)</option>
+        </select>
+      </label>
+      <button type="submit">Get quote</button>
+    </form>
+    <div id="quote-result" aria-live="polite"></div>
+  </section>
+
+  <section aria-label="Book a delivery">
+    <h2>Book a delivery</h2>
+    <form id="book-form">
+      <label>Delivery address <input id="book-address" type="text" placeholder="Street, area — e.g. Jl. Prawirotaman 12, Prawirotaman"></label>
+      <label>Area
+        <select id="book-area"></select>
+      </label>
+      <label>Weight class
+        <select id="book-weight">
+          <option value="standard">Standard (up to 2 kg)</option>
+          <option value="heavy">Heavy (over 2 kg, +Rp5.000)</option>
+        </select>
+      </label>
+      <button type="submit">Book courier (demo)</button>
+    </form>
+    <p class="fine">Demo bookings only: no courier is dispatched, no payment is collected. Bookings live in this page's memory.</p>
+    <div id="book-receipt" aria-live="polite"></div>
+  </section>
+
+  <section aria-label="Delivery status">
+    <h2>Delivery status</h2>
+    <form id="track-form">
+      <label>Delivery number <input id="track-number" type="text" placeholder="e.g. OKT-2001"></label>
+      <button type="submit">Track</button>
+    </form>
+    <div id="track-result" aria-live="polite"></div>
+  </section>
+
+  <section aria-label="Assistant">
+    <h2>Ask the assistant</h2>
+    <p class="hint">The assistant runs in <strong>your browser</strong>, on <strong>your key</strong>.
+    It can quote a fee, check courier availability, and book a delivery — it asks you to
+    confirm before booking. Your key is sent only to your chosen LLM provider.</p>
+    <div id="chat-log" aria-live="polite"></div>
+    <div class="chips" id="sample-chips"></div>
+    <form id="chat-form">
+      <input id="chat-input" type="text" autocomplete="off" placeholder="Ask for a quote, or book a delivery…">
+      <button type="submit" id="chat-send">Send</button>
+    </form>
+    <details id="settings">
+      <summary>⚙️ AI model settings (bring your own key)</summary>
+      <div class="settings-body">
+        <label>Provider base URL <input id="set-base-url" type="url" value="https://api.otari.ai/api/v1"></label>
+        <label>Model <input id="set-model" type="text" value="alibaba/qwen3.8-flash"></label>
+        <label>API key <input id="set-key" type="password" autocomplete="off" placeholder="Your provider key — stored only in this browser"></label>
+        <div class="row">
+          <button type="button" id="set-save">Save and start</button>
+          <button type="button" id="set-delete">Delete saved setup</button>
+        </div>
+        <p class="fine">The provider must allow requests from the browser (CORS). Without a key the assistant cannot answer — it will say so instead of guessing.</p>
+        <p class="fine" id="settings-state">No key saved.</p>
+      </div>
+    </details>
+    <details id="trace-box">
+      <summary>🔍 What the assistant did (trace)</summary>
+      <ol id="trace"></ol>
+    </details>
+  </section>
+
+  <section aria-label="About this site">
+    <h2>About this site</h2>
+    <p>This is the delivery peer of <a id="peer-link" href="#">Warung Kopi Sore</a>, built for the
+    <a href="https://cognizant-agenticweb.devpost.com/">Open Agentic Web Challenge</a>
+    under the <a href="https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md">Worldwide Agentic Web MVP spec (0.3)</a>:</p>
+    <ul>
+      <li>Agent network: <a href="./agent-manifest.json">agent-manifest.json</a> · <a href="./ojek_kilat.network.json">ojek_kilat.network.json</a> · <a href="./links.json">links.json</a></li>
+      <li>Source: <a href="https://github.com/Ipan8/warung-kopi-sore">github.com/Ipan8/warung-kopi-sore</a> (created at submit time)</li>
+    </ul>
+    <p class="fine">The agent network definition, including its instructions, is public by design. Do not put
+    passwords, payment details, or personal data in the chat. Demo bookings are not real bookings.</p>
+  </section>
+</main>
+
+<div id="consent-card" class="modal" hidden>
+  <div class="modal-box">
+    <h3>Another agent site wants to help</h3>
+    <p id="consent-text"></p>
+    <p class="fine" id="consent-origin"></p>
+    <div class="row">
+      <button type="button" id="consent-allow">Allow this once</button>
+      <button type="button" id="consent-deny">Decline</button>
+    </div>
+  </div>
+</div>
+
+<div id="confirm-dialog" class="modal" hidden>
+  <div class="modal-box">
+    <h3>Please review before this runs</h3>
+    <div id="confirm-details"></div>
+    <div class="row">
+      <button type="button" id="confirm-ok">Confirm and run</button>
+      <button type="button" id="confirm-cancel">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="./script.js"></script>
+<script type="module" src="./site.js"></script>
+</body>
+</html>

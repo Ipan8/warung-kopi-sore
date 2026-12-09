@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Agent bridge</title></head>
+<body>
+<script type="module">
+// Action bridge: other agent sites load this page in a hidden frame and call
+// the shared reads with postMessage. Writes are never executed here — the
+// caller gets a URL to open on this site, where the visitor confirms.
+import { ACTIONS } from "../site-actions.js";
+import { SHARED } from "./bridge-actions.js";
+
+const actions = new Map(ACTIONS.map((a) => [a.name, a]));
+
+window.addEventListener("message", async (e) => {
+  const msg = e.data || {};
+  if (msg.type === "nsdeploy-list" && msg.id) {
+    try { e.source.postMessage({ type: "nsdeploy-list-result", id: msg.id, reads: SHARED.reads, writesViaWindow: SHARED.writesViaWindow }, e.origin); } catch { /* ignore */ }
+    return;
+  }
+  if (msg.type !== "nsdeploy-call" || !msg.id || !msg.action) return;
+  const reply = (payload) => {
+    try { e.source.postMessage({ type: "nsdeploy-result", id: msg.id, ...payload }, e.origin); } catch { /* ignore */ }
+  };
+  if (SHARED.reads.includes(msg.action)) {
+    const action = actions.get(msg.action);
+    if (!action) return reply({ ok: false, reason: `Unknown action: ${msg.action}` });
+    try {
+      const result = await action.handler(msg.args || {});
+      reply({ ok: true, result });
+    } catch (err) {
+      reply({ ok: false, reason: `Unknown outcome: ${err.message}` });
+    }
+  } else if (SHARED.writesViaWindow.includes(msg.action)) {
+    reply({
+      ok: false,
+      needsWindow: true,
+      url: new URL("../index.html", location.href).toString(),
+      reason: `${msg.action} needs the visitor to confirm on the site itself.`,
+    });
+  } else {
+    reply({ ok: false, reason: `Action ${msg.action} is not shared with other sites.` });
+  }
+});
+document.title = "Agent bridge — ready";
+</script>
+</body>
+</html>

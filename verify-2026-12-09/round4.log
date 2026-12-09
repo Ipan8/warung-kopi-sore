@@ -1,0 +1,76 @@
+servers up: kopi 8081, kilat 8082
+PASS  kopi: GET /index.html → 200 — HTTP 200
+PASS  kopi: GET /agent-manifest.json → 200 — HTTP 200
+PASS  kopi: /agent-manifest.json parses as JSON
+PASS  kopi: /agent-manifest.json sends CORS *
+PASS  kopi: GET /warung_kopi.network.json → 200 — HTTP 200
+PASS  kopi: /warung_kopi.network.json parses as JSON
+PASS  kopi: /warung_kopi.network.json sends CORS *
+PASS  kopi: GET /links.json → 200 — HTTP 200
+PASS  kopi: /links.json parses as JSON
+PASS  kopi: /links.json sends CORS *
+PASS  kopi: GET /agent-mcp.json → 200 — HTTP 200
+PASS  kopi: /agent-mcp.json parses as JSON
+PASS  kopi: /agent-mcp.json sends CORS *
+PASS  kopi: GET /.well-known/nsdeploy.json → 200 — HTTP 200
+PASS  kopi: /.well-known/nsdeploy.json parses as JSON
+PASS  kopi: /.well-known/nsdeploy.json sends CORS *
+PASS  kopi: GET /.well-known/nsdeploy-agent.json → 200 — HTTP 200
+PASS  kopi: /.well-known/nsdeploy-agent.json parses as JSON
+PASS  kopi: /.well-known/nsdeploy-agent.json sends CORS *
+PASS  kopi: GET /bridge/action-bridge.html → 200 — HTTP 200
+PASS  kopi: /bridge/action-bridge.html sends CORS *
+PASS  kopi: GET /runtime/runtime.js → 200 — HTTP 200
+PASS  kopi: GET /site-actions.js → 200 — HTTP 200
+PASS  kopi: GET /site.js → 200 — HTTP 200
+PASS  kopi: GET /script.js → 200 — HTTP 200
+PASS  kilat: GET /index.html → 200 — HTTP 200
+PASS  kilat: GET /agent-manifest.json → 200 — HTTP 200
+PASS  kilat: /agent-manifest.json parses as JSON
+PASS  kilat: /agent-manifest.json sends CORS *
+PASS  kilat: GET /ojek_kilat.network.json → 200 — HTTP 200
+PASS  kilat: /ojek_kilat.network.json parses as JSON
+PASS  kilat: /ojek_kilat.network.json sends CORS *
+PASS  kilat: GET /links.json → 200 — HTTP 200
+PASS  kilat: /links.json parses as JSON
+PASS  kilat: /links.json sends CORS *
+PASS  kilat: GET /agent-mcp.json → 200 — HTTP 200
+PASS  kilat: /agent-mcp.json parses as JSON
+PASS  kilat: /agent-mcp.json sends CORS *
+PASS  kilat: GET /.well-known/nsdeploy.json → 200 — HTTP 200
+PASS  kilat: /.well-known/nsdeploy.json parses as JSON
+PASS  kilat: /.well-known/nsdeploy.json sends CORS *
+PASS  kilat: GET /.well-known/nsdeploy-agent.json → 200 — HTTP 200
+PASS  kilat: /.well-known/nsdeploy-agent.json parses as JSON
+PASS  kilat: /.well-known/nsdeploy-agent.json sends CORS *
+PASS  kilat: GET /bridge/action-bridge.html → 200 — HTTP 200
+PASS  kilat: /bridge/action-bridge.html sends CORS *
+PASS  kilat: GET /runtime/runtime.js → 200 — HTTP 200
+PASS  kilat: GET /site-actions.js → 200 — HTTP 200
+PASS  kilat: GET /site.js → 200 — HTTP 200
+PASS  kilat: GET /script.js → 200 — HTTP 200
+PASS  kopi manifest lists warung_kopi / kopi_assistant
+PASS  kilat manifest lists ojek_kilat / kurir_assistant
+PASS  kopi links.json points at the kilat peer — {"warung_kopi":{"ojek_kilat":"http://127.0.0.1:8082/ojek_kilat"}}
+PASS  kopi page loads (desktop)
+PASS  kopi menu renders 10 dishes
+PASS  kopi assistant greets
+PASS  kopi UI flow places a demo order with receipt — Demo order WKS-1001 received.
+      Kopi Tubruk × 1 — Rp12.000
+      Total: Rp12.000 · pickup
+      Demo order — no food
+PASS  kopi chat without a key fails with a clear setup error — below.YouWhich drinks are dairy-free?AssistantI could not complete that: No API key saved. Open AI model settings, enter your provider key, and save it — the assistant cannot call a model without one.
+PASS  kopi 360px: no horizontal overflow — overflow 0px
+PASS  kilat page loads (desktop)
+PASS  kilat UI quote shows Rp10.000 for Prawirotaman — Delivery to Prawirotaman (standard): Rp10.000, about 20 min. 2 courier(s) available.
+PASS  kilat UI flow books a delivery with receipt — Demo delivery OKT-2001 booked.
+         Prawirotaman · Rp10.000 · ETA ~20 min · courier assigned
+         Demo booking —
+PASS  kilat 360px: no horizontal overflow — overflow 0px
+PASS  browser run: 0 console errors, 0 page errors, 0 failed requests
+FAIL  live LLM run completes all 4 turns — Time budget for this message is used up (600s). (trace: Delegating to barista. | Model overloaded (HTTP 503) — retrying (1/3). | website_get_shop_state ran → ok)
+
+VERDICT: NOT CLEAN — 64/65 checks passed
+Failures:
+ - live LLM run completes all 4 turns: Time budget for this message is used up (600s). (trace: Delegating to barista. | Model overloaded (HTTP 503) — retrying (1/3). | website_get_shop_state ran → ok)
+EXIT:1
