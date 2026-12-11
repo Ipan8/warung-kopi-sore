@@ -279,7 +279,7 @@ export function createRuntime({ network, manifest, actions = [], llm, hooks = {}
       const timer = setTimeout(() => {
         window.removeEventListener("message", onMsg);
         reject(new Error(`Bridge call timed out: ${action}`));
-      }, 30000);
+      }, 90000);
       function onMsg(e) {
         if (e.origin !== origin) return;
         const data = e.data || {};
