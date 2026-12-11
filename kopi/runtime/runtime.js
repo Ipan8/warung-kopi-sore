@@ -264,7 +264,7 @@ export function createRuntime({ network, manifest, actions = [], llm, hooks = {}
     frame.setAttribute("aria-hidden", "true");
     document.body.appendChild(frame);
     const ready = new Promise((resolve, reject) => {
-      const timer = setTimeout(() => reject(new Error(`Bridge did not load: ${bridgeUrl}`)), 10000);
+      const timer = setTimeout(() => reject(new Error(`Bridge did not load: ${bridgeUrl}`)), 45000);
       frame.addEventListener("load", () => { clearTimeout(timer); resolve(frame); });
       frame.addEventListener("error", () => { clearTimeout(timer); reject(new Error(`Bridge failed to load: ${bridgeUrl}`)); });
     });
@@ -279,7 +279,7 @@ export function createRuntime({ network, manifest, actions = [], llm, hooks = {}
       const timer = setTimeout(() => {
         window.removeEventListener("message", onMsg);
         reject(new Error(`Bridge call timed out: ${action}`));
-      }, 10000);
+      }, 30000);
       function onMsg(e) {
         if (e.origin !== origin) return;
         const data = e.data || {};
@@ -302,7 +302,7 @@ export function createRuntime({ network, manifest, actions = [], llm, hooks = {}
     // Ask the bridge which reads it shares.
     const list = await new Promise((resolve, reject) => {
       const id = `list-${Date.now()}`;
-      const timer = setTimeout(() => reject(new Error("Bridge did not list its actions.")), 5000);
+      const timer = setTimeout(() => reject(new Error("Bridge did not list its actions.")), 15000);
       function onMsg(e) {
         if (e.origin !== origin) return;
         const data = e.data || {};
