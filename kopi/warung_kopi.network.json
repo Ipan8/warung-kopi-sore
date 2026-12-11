@@ -7,7 +7,7 @@
   }
  },
  "link_labels": {
-  "http://127.0.0.1:8082/ojek_kilat": "Ojek Kilat"
+  "https://ojek-kilat.netlify.app/ojek_kilat": "Ojek Kilat"
  },
  "llm_config": {
   "model_name": "alibaba/qwen3.8-flash"
@@ -46,7 +46,7 @@
    "tools": [
     "barista",
     "cashier",
-    "http://127.0.0.1:8082/ojek_kilat"
+    "https://ojek-kilat.netlify.app/ojek_kilat"
    ]
   },
   {

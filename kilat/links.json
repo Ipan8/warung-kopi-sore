@@ -1,1 +1,1 @@
-{"networks":{"ojek_kilat":{"warung_kopi":"http://127.0.0.1:8081/warung_kopi"}},"version":1}
+{"networks":{"ojek_kilat":{"warung_kopi":"https://warung-kopi-sore.netlify.app/warung_kopi"}},"version":1}

@@ -7,7 +7,7 @@
   }
  },
  "link_labels": {
-  "http://127.0.0.1:8081/warung_kopi": "Warung Kopi Sore"
+  "https://warung-kopi-sore.netlify.app/warung_kopi": "Warung Kopi Sore"
  },
  "llm_config": {
   "model_name": "alibaba/qwen3.8-flash"
@@ -45,7 +45,7 @@
    "name": "kurir_assistant",
    "tools": [
     "dispatcher",
-    "http://127.0.0.1:8081/warung_kopi"
+    "https://warung-kopi-sore.netlify.app/warung_kopi"
    ]
   },
   {
