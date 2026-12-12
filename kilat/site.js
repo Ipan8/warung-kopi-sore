@@ -19,6 +19,19 @@ function trace(msg) {
   $("#trace").appendChild(li);
 }
 
+// Render assistant text safely: escape HTML, turn **bold** into <strong>,
+// and normalize money to the shop format (IDR 40,000 -> Rp40.000).
+function renderMsgText(text) {
+  const normalized = String(text)
+    .replace(/\bIDR\s?([\d][\d,]*)/g, (_, n) => "Rp" + n.replace(/,/g, "."))
+    .replace(/\b([\d][\d,]*)\s?IDR\b/g, (_, n) => "Rp" + n.replace(/,/g, "."));
+  const span = document.createElement("span");
+  span.innerHTML = escapeHtml(normalized)
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*\*/g, "");
+  return span;
+}
+
 function addMsg(who, text) {
   const div = document.createElement("div");
   div.className = `msg ${who === "You" ? "user" : "assistant"}`;
@@ -28,7 +41,7 @@ function addMsg(who, text) {
   whoEl.className = "who";
   whoEl.textContent = who;
   bubble.appendChild(whoEl);
-  bubble.appendChild(document.createTextNode(text));
+  bubble.appendChild(renderMsgText(text));
   div.appendChild(bubble);
   const log = $("#chat-log");
   log.appendChild(div);
