@@ -25,8 +25,9 @@ function renderMsgText(text) {
   const normalized = String(text)
     .replace(/\bIDR\s?([\d][\d,]*)/g, (_, n) => "Rp" + n.replace(/,/g, "."))
     .replace(/\b([\d][\d,]*)\s?IDR\b/g, (_, n) => "Rp" + n.replace(/,/g, "."));
+  const debulleted = normalized.replace(/(^|\s)\*\s+/g, "$1• ");
   const span = document.createElement("span");
-  span.innerHTML = escapeHtml(normalized)
+  span.innerHTML = escapeHtml(debulleted)
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
     .replace(/\*\*/g, "");
   return span;
